@@ -81,6 +81,20 @@ html[dir=rtl] .hero .copy{margin-inline-start:auto}
 @media(max-width:700px){.hero img{inset:0;width:100%;-webkit-mask-image:none;mask-image:none;object-position:62% 10%}}
 .hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.15) 45%,rgba(0,0,0,0) 70%)}
 @media(max-width:700px){.hero{align-items:flex-end;padding-bottom:18vh}}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.cta a{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border-radius:999px;text-decoration:none;font:400 15px "IBM Plex Sans Arabic",sans-serif;transition:background .2s,color .2s,transform .2s}
+.cta a:hover{transform:translateY(-1px)}
+.btn-main{background:#fff;color:#000}
+.btn-main:hover{background:#e9e9e9}
+.btn-ghost{border:1px solid rgba(255,255,255,.55);color:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.12)}
+.cta span.en{display:inline;font-size:.9em;margin:0 .45em 0 0;opacity:.6}
+.hero p.cta-note{margin-top:14px;font-size:12.5px;color:rgba(255,255,255,.6);letter-spacing:.2px}
+.cta-note span.en{display:inline;margin:0 .5em 0 0}
+.ok{display:none;padding:26px;border:1px solid var(--line);border-radius:14px;margin-top:8px}
+.ok h3{margin:0 0 6px;font-weight:400;font-size:20px}
+.ok p{margin:0;color:var(--soft)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 </style>
 <section class="hero nophoto" id="top">
   <img src="bader.jpg" alt="بدر السعد" id="portrait">
@@ -89,6 +103,11 @@ html[dir=rtl] .hero .copy{margin-inline-start:auto}
     <h1 class="serif"><span class="ar">تعرّف على بدر.</span><span class="en">Meet Bader.</span></h1>
     <p class="ar">مستشار وخبير تسويق، وصانع محتوى يتابعه أكثر من 800 ألف شخص. يبني العلامات التجارية، ويقود الشركات، ويشارك خبرته مع جمهوره.</p>
     <p class="en">Marketing consultant and expert, and a content creator followed by more than 800,000 people. He builds brands, leads companies and shares what he knows.</p>
+    <div class="cta">
+      <a class="btn-main" href="#inquire"><span class="ar">تواصل مع بدر</span><span class="en">Work with Bader</span></a>
+      <a class="btn-ghost" href="https://wa.me/966594066666" target="_blank" rel="noopener"><span class="ar">واتساب</span><span class="en">WhatsApp</span></a>
+    </div>
+    <p class="cta-note"><span class="ar">استشارات · دورات · إعلانات · تقديم</span><span class="en">Consulting · Training · Advertising · Hosting</span></p>
   </div></div>
 </section>
 
@@ -310,10 +329,15 @@ textarea{min-height:120px;resize:vertical}
       </div>
     </div>
     <div><label for="m"><span class="ar">الرسالة</span><span class="en">Message</span></label><textarea id="m" name="m" maxlength="1000"></textarea><div class="count"><span id="cnt">0</span> / 1,000</div></div>
+    <input class="hp" name="website" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
     <p class="err" id="err" role="alert"></p>
     <button class="send" type="submit"><span class="ar">إرسال الطلب</span><span class="en">Send inquiry</span></button>
-    <p class="note"><span class="ar">يصل طلبك بالبريد الإلكتروني، ثم يفتح واتساب برسالتك جاهزة لتأكيدها.</span><span class="en">Your inquiry is emailed, then WhatsApp opens with your message ready to confirm.</span></p>
+    <p class="note"><span class="ar">يوصل طلبك لبدر مباشرة، ويتواصل معك في أقرب وقت.</span><span class="en">Your inquiry goes straight to Bader, who will get back to you shortly.</span></p>
   </form>
+  <div class="ok" id="ok" role="status" aria-live="polite">
+    <h3><span class="ar">وصل طلبك، شكرًا لك.</span><span class="en">Thank you — your inquiry is in.</span></h3>
+    <p><span class="ar">بدر بيشوف طلبك ويتواصل معك قريب.</span><span class="en">Bader will review it and be in touch soon.</span></p>
+  </div>
   <div class="alt">
     <span class="ar">أو راسله مباشرة على </span><span class="en">Or write directly to </span><a class="ltr" href="mailto:contact@bdralsaad.me">contact@bdralsaad.me</a>
   </div>
@@ -363,22 +387,34 @@ footer a:hover{color:var(--ink)}
       : `Hello Bader,\nInquiry: ${t}\nName: ${n}\nContact: ${c}\n\n${msg}`;
     btn.disabled = true;
     btn.style.opacity = '.6';
-    // 1) Email copy via FormSubmit (first submission sends a one-time activation email)
+    const type = f.t.value.split('|')[0];
+    let sent = false;
     try {
-      await fetch('https://formsubmit.co/ajax/contact@bdralsaad.me', {
+      const r = await fetch('https://bader-assistant.polished-union-1fe1.workers.dev/contact', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({
-          _subject: 'طلب جديد من الموقع: ' + f.t.value.split('|')[0],
-          _template: 'table',
-          _captcha: 'false',
-          'الاسم': n, 'التواصل': c, 'نوع الطلب': f.t.value.split('|')[0], 'الرسالة': msg || '-'
-        })
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name: n, contact: c, type, message: msg, website: f.website.value })
       });
-    } catch (x) { /* email failed; WhatsApp still opens */ }
-    // 2) WhatsApp with the same message
-    window.location.href = 'https://wa.me/966594066666?text=' + encodeURIComponent(text);
-    setTimeout(() => { btn.disabled = false; btn.style.opacity = ''; }, 3000);
+      const j = await r.json().catch(() => ({}));
+      sent = r.ok && j.ok === true;
+    } catch (x) {}
+    if (!sent) {
+      try {
+        const r2 = await fetch('https://formsubmit.co/ajax/contact@bdralsaad.me', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({ _subject: 'طلب جديد من الموقع: ' + type, _template: 'table', _captcha: 'false', 'الاسم': n, 'التواصل': c, 'نوع الطلب': type, 'الرسالة': msg || '-' })
+        });
+        sent = r2.ok;
+      } catch (x) {}
+    }
+    if (sent) {
+      f.style.display = 'none';
+      document.getElementById('ok').style.display = 'block';
+    } else {
+      window.location.href = 'https://wa.me/966594066666?text=' + encodeURIComponent(text);
+    }
+    btn.disabled = false; btn.style.opacity = '';
   });
 }
 </script>
