@@ -203,6 +203,8 @@ html[lang=en] .svcs h3{font-family:"Cormorant Garamond",serif;font-size:26px}
 .clients div{border-bottom:1px solid var(--line);border-inline-end:1px solid var(--line);min-height:110px;display:flex;align-items:center;justify-content:center;text-align:center;padding:18px 12px;font-size:16px;font-weight:400;line-height:1.4}
 html[lang=en] .clients div{font-family:"Cormorant Garamond",serif;font-size:20px;font-weight:500}
 @media(max-width:760px){.clients{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tvc{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+@media(max-width:700px){.tvc{grid-template-columns:1fr!important}}
 .tv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:16px}
 .tv div{background:#000;color:#fff;padding:34px 28px;min-height:180px;display:flex;flex-direction:column;justify-content:space-between}
 .tv small{font-size:12px;color:rgba(255,255,255,.6);letter-spacing:.3px}
@@ -210,6 +212,46 @@ html[lang=en] .clients div{font-family:"Cormorant Garamond",serif;font-size:20px
 html[lang=en] .tv b{font-family:"Cormorant Garamond",serif;font-weight:400}
 @media(max-width:620px){.tv{grid-template-columns:1fr}}
 </style>
+<style>
+.ws-wrap{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);gap:24px;align-items:start}
+.ws-hero{margin:0;overflow:hidden;background:#111}
+.ws-hero img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:42% 50%;display:block}
+.ws-side{display:grid;gap:12px}
+.ws-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ws-grid .wsp{display:block;overflow:hidden;background:#111;cursor:zoom-in}
+.ws-grid img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;transition:transform .4s ease}
+.ws-grid .wsp:hover img{transform:scale(1.06)}
+.ws-vids{display:grid;grid-template-columns:1fr;gap:8px;align-items:stretch}
+.ws-vids .reel{aspect-ratio:3/4}
+.ws-vids .reel.w{aspect-ratio:16/9}
+.ws-vids .reel .cap b{font-size:13px}.ws-vids .reel .cap b span.en{display:none}
+@media(max-width:760px){.ws-wrap{grid-template-columns:1fr}.ws-hero{max-width:320px}.ws-hero img{aspect-ratio:4/5}}
+</style>
+<section class="sec" id="workshops" style="padding-top:0"><div class="wrap">
+  <h2 class="serif"><span class="ar">ورش العمل والدورات</span><span class="en">Workshops &amp; courses</span></h2>
+  <p class="sub"><span class="ar">دورات وورش عمل حضورية في التسويق، يقدّمها للفرق والمؤسسات ورواد الأعمال.</span><span class="en">In-person marketing courses and workshops for teams, organisations and entrepreneurs.</span></p>
+  <div class="ws-wrap">
+    <figure class="ws-hero"><img src="videos/ceo.jpg" alt="بدر السعد في مكتبه" loading="lazy"></figure>
+    <div class="ws-side">
+      <div class="ws-vids">
+        <a class="reel w" href="https://www.instagram.com/p/Bp4xvrfjyyN/" target="_blank" rel="noopener"><img src="videos/ig-chamber-video.jpg" alt="" loading="lazy"><i class="play" aria-hidden="true"></i><span class="cap"><b><span class="ar">ورشة في غرفة الرياض</span><span class="en">A workshop at the Riyadh Chamber</span></b><small><span class="ar">إنستقرام</span><span class="en">Instagram</span></small></span></a>
+      </div>
+      <div class="ws-grid">
+        <a class="wsp" href="videos/ws-chamber1.jpg" data-img="videos/ws-chamber1.jpg"><img src="videos/ws-chamber1.jpg" alt="بدر السعد يقدّم ورشة عمل" loading="lazy"></a>
+        <a class="wsp" href="videos/ws-zid2.jpg" data-img="videos/ws-zid2.jpg"><img src="videos/ws-zid2.jpg" alt="بدر السعد يقدّم ورشة عمل" loading="lazy"></a>
+        <a class="wsp" href="videos/ws-2.jpg" data-img="videos/ws-2.jpg"><img src="videos/ws-2.jpg" alt="بدر السعد يقدّم ورشة عمل" loading="lazy"></a>
+        <a class="wsp" href="videos/ws-chamber2.jpg" data-img="videos/ws-chamber2.jpg"><img src="videos/ws-chamber2.jpg" alt="بدر السعد يقدّم ورشة عمل" loading="lazy"></a>
+        <a class="wsp" href="videos/ws-zid1.jpg" data-img="videos/ws-zid1.jpg"><img src="videos/ws-zid1.jpg" alt="بدر السعد يقدّم ورشة عمل" loading="lazy"></a>
+        <a class="wsp" href="videos/ws-3.jpg" data-img="videos/ws-3.jpg"><img src="videos/ws-3.jpg" alt="بدر السعد يقدّم ورشة عمل" loading="lazy"></a>
+        <a class="wsp" href="videos/ws-zid3.jpg" data-img="videos/ws-zid3.jpg"><img src="videos/ws-zid3.jpg" alt="بدر السعد يقدّم ورشة عمل" loading="lazy"></a>
+        <a class="wsp" href="videos/ws-4.jpg" data-img="videos/ws-4.jpg"><img src="videos/ws-4.jpg" alt="بدر السعد يقدّم ورشة عمل" loading="lazy"></a>
+        <a class="wsp" href="videos/ws-1.jpg" data-img="videos/ws-1.jpg"><img src="videos/ws-1.jpg" alt="بدر السعد يقدّم ورشة عمل" loading="lazy"></a>
+      </div>
+      <p class="follow" style="margin:6px 0 0"><a href="#inquire"><span class="ar">اطلب دورة أو ورشة عمل لفريقك</span><span class="en">Book a course or workshop for your team</span></a></p>
+    </div>
+  </div>
+</div></section>
+
 <section class="sec" id="clients" style="padding-top:0"><div class="wrap">
   <h2 class="serif"><span class="ar">عمل مع</span><span class="en">Worked with</span></h2>
   <p class="sub"><span class="ar">جهات حكومية وعلامات تجارية تعاون معها.</span><span class="en">Government entities and brands he has worked with.</span></p>
@@ -231,37 +273,112 @@ html[lang=en] .tv b{font-family:"Cormorant Garamond",serif;font-weight:400}
   </div>
 </div></section>
 
-<section class="sec" id="selected" style="padding-top:0"><div class="wrap">
-  <h2 class="serif"><span class="ar">أعمال مختارة</span><span class="en">Selected work</span></h2>
-  <p class="sub"><span class="ar">نماذج من أعماله مع الجهات والعلامات التجارية.</span><span class="en">Examples of his work with entities and brands.</span></p>
-  <div class="mlist">
-  <a class="media" href="https://x.com/bdr_alsaad/status/1718275807901053367" target="_blank" rel="noopener">
-    <b><span class="ar">الخطوط السعودية × موسم الرياض: نزال تايسون فيوري وفرانسيس نغانو</span><span class="en">Saudia × Riyadh Season: Fury vs Ngannou</span></b>
-    <small><span class="ar">محتوى إعلاني · 2023</span><span class="en">Branded content · 2023</span></small>
+<style>
+.reels{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:46px}
+.reels.tall{grid-template-columns:repeat(5,1fr);gap:12px}
+.reels.wide .reel{aspect-ratio:16/10}
+.grp{font-weight:400;font-size:17px;margin:0 0 16px}
+.grp span.en{display:inline;font-size:.8em;margin:0 .5em 0 0;opacity:.55}
+@media(max-width:700px){.reels,.reels.tall{grid-template-columns:repeat(2,1fr);gap:10px}.reels.wide{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:701px) and (max-width:900px){.reels.tall{grid-template-columns:repeat(3,1fr)}}
+.reel{position:relative;display:block;aspect-ratio:3/4;overflow:hidden;background:#111;color:#fff;text-decoration:none}
+.reel img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+.reel:hover img{transform:scale(1.04)}
+.reel::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.85) 100%)}
+.reel .play{position:absolute;top:50%;left:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.7);z-index:2;opacity:.85;transition:opacity .3s}
+.reel .play::before{content:"";position:absolute;top:50%;left:54%;transform:translate(-50%,-50%);border-style:solid;border-width:8px 0 8px 13px;border-color:transparent transparent transparent #fff}
+.reel:hover .play{opacity:1}
+.reels.wide .reel .play{top:14px;left:14px;margin:0;width:38px;height:38px}
+.reel .cap{position:absolute;inset-inline:14px;bottom:12px;z-index:2}
+.reel .cap b{display:block;font-weight:400;font-size:15px;line-height:1.4}
+.reels.tall .reel .cap b{font-size:13px}.reels.tall .reel .cap b span.en{display:none}
+.reels.tall .reel .cap b{font-size:13px}.reels.tall .reel .cap b span.en{display:none}
+.reel .cap b span.en{font-size:.82em;opacity:.7;margin-top:2px}
+.reel .cap small{display:block;font-size:11px;letter-spacing:.3px;opacity:.75;margin-top:6px}
+.reel .cap small span.en{display:inline;font-size:1em;margin:0 .4em 0 0;opacity:.8}
+.reel .cap small span.en::before{content:"· "}
+@media(max-width:700px){.reel .cap b{font-size:13px}.reel .cap b span.en{display:none}.reel .play{top:38%;width:38px;height:38px;margin:-19px 0 0 -19px}.reel .cap{inset-inline:10px;bottom:10px}}
+.feat{display:grid;grid-template-columns:1.35fr 1fr;gap:28px;align-items:center;text-decoration:none;margin:0 0 56px;padding-bottom:44px;border-bottom:1px solid var(--line)}
+.feat .fimg{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:#111}
+.feat .fimg img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+.feat:hover .fimg img{transform:scale(1.03)}
+.feat .fimg .play{width:64px;height:64px;margin:-32px 0 0 -32px}
+.feat small{display:block;color:var(--soft);font-size:12px;margin-bottom:10px}
+.feat small span.en{display:inline;margin:0 .4em 0 0}
+.feat b{display:block;font-weight:400;font-size:clamp(22px,2.6vw,30px);line-height:1.3;margin-bottom:12px}
+.feat .fdesc{display:block;color:var(--soft);font-size:14px;margin-bottom:18px}
+.feat .fcta{display:inline-block;font-size:13px;border-bottom:1px solid var(--ink);padding-bottom:2px}
+.feat .fcta span.en{display:inline;margin:0 .45em 0 0}
+@media(max-width:760px){.feat{grid-template-columns:1fr;gap:18px}}
+.feat2{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);margin-top:-12px}
+.feat2 .fimg{aspect-ratio:3/4;max-width:300px}
+@media(max-width:760px){.feat2 .fimg{max-width:none;aspect-ratio:4/5}}
+.follow{display:flex;gap:22px;flex-wrap:wrap;margin-top:26px;font-size:13px}
+.follow a{text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:2px}
+.follow a:hover{border-color:var(--ink)}
+</style>
+<section class="sec" id="content" style="padding-top:0"><div class="wrap">
+  <h2 class="serif"><span class="ar">من محتواه</span><span class="en">From his content</span></h2>
+  <p class="sub"><span class="ar">مختارات من أعماله ومحتواه. اضغط على أي مقطع لمشاهدته على المنصة.</span><span class="en">A selection of his work and content. Tap any clip to watch it on the platform.</span></p>
+  <a class="feat" href="https://www.youtube.com/watch?v=Q8ibnaAKgp4" target="_blank" rel="noopener">
+    <span class="fimg"><img src="videos/yt-mazen.jpg" alt="بدر السعد في بودكاست سوالف تجارة" loading="lazy"><i class="play" aria-hidden="true"></i></span>
+    <span class="ftxt"><small><span class="ar">بودكاست سوالف تجارة · زد · يوتيوب</span><span class="en">Sawalif Tijara podcast · Zid · YouTube</span></small>
+    <b><span class="ar">من صناعة الإعلانات إلى بناء كاندي بيلز</span><span class="en">From making ads to building Candy Pills</span></b>
+    <span class="fdesc"><span class="ar">حلقة كاملة مع مازن الضرّاب عن رحلته في التسويق وصناعة المحتوى، وبناء علامة سعودية تنافس عالميًا.</span><span class="en">A full episode with Mazen Aldarrab on his path through marketing and content, and building a Saudi brand that competes globally.</span></span>
+    <span class="fcta"><span class="ar">شاهد الحلقة</span><span class="en">Watch the episode</span></span></span>
   </a>
-  <a class="media" href="https://x.com/bdr_alsaad/status/1583813418121048064" target="_blank" rel="noopener">
-    <b><span class="ar">افتتاح موسم الرياض 2022</span><span class="en">Riyadh Season 2022 opening</span></b>
-    <small><span class="ar">تغطية · سفير موسم الرياض</span><span class="en">Coverage · Riyadh Season ambassador</span></small>
+  <a class="feat feat2" href="https://www.tiktok.com/@bdr_alsaad/video/7708769659566312712" target="_blank" rel="noopener">
+    <span class="fimg"><img src="videos/tt-zid.jpg" alt="بدر السعد على مسرح زد" loading="lazy"><i class="play" aria-hidden="true"></i></span>
+    <span class="ftxt"><small><span class="ar">على المسرح · فعالية زد · تيك توك</span><span class="en">On stage · Zid event · TikTok</span></small>
+    <b><span class="ar">«مشكلتي عندي رهاب اجتماعي.. لكن صفّقوا لي»</span><span class="en">“I have social anxiety.. but give me a hand”</span></b>
+    <span class="fdesc"><span class="ar">لقاؤه على مسرح زد، يحكي فيه قصة كاندي بيلز من الفكرة إلى السوق.</span><span class="en">His talk on the Zid stage, telling the Candy Pills story from idea to market.</span></span>
+    <span class="fcta"><span class="ar">شاهد اللقاء</span><span class="en">Watch the talk</span></span></span>
   </a>
-  <a class="media" href="https://x.com/bdr_alsaad/status/1450771438655397890" target="_blank" rel="noopener">
-    <b><span class="ar">موسم الرياض: من الموسم الأول إلى «تخيّل أكثر»</span><span class="en">Riyadh Season: from the first season to "Imagine More"</span></b>
-    <small><span class="ar">تغطية · الهيئة العامة للترفيه · 2021</span><span class="en">Coverage · General Entertainment Authority · 2021</span></small>
-  </a>
+  <h3 class="grp"><span class="ar">مع الجهات والعلامات التجارية</span><span class="en">With entities and brands</span></h3>
+  <div class="reels wide">
+    <a class="reel" href="https://x.com/bdr_alsaad/status/1718275807901053367" target="_blank" rel="noopener"><img src="videos/x-boxing.jpg" alt="" loading="lazy"><i class="play" aria-hidden="true"></i><span class="cap"><b><span class="ar">الخطوط السعودية × نزال فيوري ونغانو</span><span class="en">Saudia × Fury vs Ngannou</span></b><small><span class="ar">إكس</span><span class="en">X</span></small></span></a>
+    <a class="reel" href="https://x.com/bdr_alsaad/status/1709307142501511481" target="_blank" rel="noopener"><img src="videos/x-identity.jpg" alt="" loading="lazy"><i class="play" aria-hidden="true"></i><span class="cap"><b><span class="ar">تدشين الهوية الجديدة للخطوط السعودية</span><span class="en">Saudia’s new identity launch</span></b><small><span class="ar">إكس</span><span class="en">X</span></small></span></a>
+    <a class="reel" href="https://x.com/bdr_alsaad/status/1692492382090957244" target="_blank" rel="noopener"><img src="videos/x-beijing.jpg" alt="" loading="lazy"><i class="play" aria-hidden="true"></i><span class="cap"><b><span class="ar">أول رحلة للسعودية إلى بكين</span><span class="en">On Saudia’s first flight to Beijing</span></b><small><span class="ar">إكس</span><span class="en">X</span></small></span></a>
+    <a class="reel" href="https://x.com/bdr_alsaad/status/1644448615266492417" target="_blank" rel="noopener"><img src="videos/x-landing.jpg" alt="" loading="lazy"><i class="play" aria-hidden="true"></i><span class="cap"><b><span class="ar">صائمون يعملون لتهبط الطائرة بسلام</span><span class="en">Fasting, working, so every flight lands safely</span></b><small><span class="ar">إكس</span><span class="en">X</span></small></span></a>
+    <a class="reel" href="https://x.com/bdr_alsaad/status/1859211633790210263" target="_blank" rel="noopener"><img src="videos/x-dates.jpg" alt="" loading="lazy"><i class="play" aria-hidden="true"></i><span class="cap"><b><span class="ar">معرض عالم التمور</span><span class="en">World of Dates exhibition</span></b><small><span class="ar">إكس</span><span class="en">X</span></small></span></a>
+    <a class="reel" href="https://x.com/bdr_alsaad/status/1694473569730801776" target="_blank" rel="noopener"><img src="videos/x-seen.jpg" alt="" loading="lazy"><i class="play" aria-hidden="true"></i><span class="cap"><b><span class="ar">ترميم بيت وأمنية عمرها ٢٠ سنة · مع سين</span><span class="en">A home restored, a 20-year wish granted · with Seen</span></b><small><span class="ar">إكس</span><span class="en">X</span></small></span></a>
+    <a class="reel" href="https://www.youtube.com/watch?v=LXt0nU0wqHU" target="_blank" rel="noopener"><img src="videos/yt-jahez.jpg" alt="" loading="lazy"><i class="play" aria-hidden="true"></i><span class="cap"><b><span class="ar">برنامج بدر جاهز · مع جاهز</span><span class="en">Bader Jahez · with Jahez</span></b><small><span class="ar">يوتيوب</span><span class="en">YouTube</span></small></span></a>
+  </div>
+  <h3 class="grp"><span class="ar">موسم الرياض</span><span class="en">Riyadh Season</span></h3>
+  <div class="reels wide">
+    <a class="reel" href="https://x.com/bdr_alsaad/status/1583813418121048064" target="_blank" rel="noopener"><img src="videos/x-rs2022.jpg" alt="" loading="lazy"><i class="play" aria-hidden="true"></i><span class="cap"><b><span class="ar">افتتاح موسم الرياض ٢٠٢٢</span><span class="en">Riyadh Season 2022 opening</span></b><small><span class="ar">إكس</span><span class="en">X</span></small></span></a>
+    <a class="reel" href="https://x.com/bdr_alsaad/status/1185362527120744450" target="_blank" rel="noopener"><img src="videos/x-rs-tourists.jpg" alt="" loading="lazy"><i class="play" aria-hidden="true"></i><span class="cap"><b><span class="ar">الافتتاح بعيون السياح والمقيمين</span><span class="en">The opening through visitors’ eyes</span></b><small><span class="ar">إكس</span><span class="en">X</span></small></span></a>
+    <a class="reel" href="https://x.com/bdr_alsaad/status/1186618674800664576" target="_blank" rel="noopener"><img src="videos/x-wonderland.jpg" alt="" loading="lazy"><i class="play" aria-hidden="true"></i><span class="cap"><b><span class="ar">افتتاح وندرلاند</span><span class="en">Wonderland opening</span></b><small><span class="ar">إكس</span><span class="en">X</span></small></span></a>
+    <a class="reel" href="https://x.com/bdr_alsaad/status/1456676894569639936" target="_blank" rel="noopener"><img src="videos/x-hani.jpg" alt="" loading="lazy"><i class="play" aria-hidden="true"></i><span class="cap"><b><span class="ar">مع هاني فرحات</span><span class="en">With Hani Farhat</span></b><small><span class="ar">إكس</span><span class="en">X</span></small></span></a>
+    <a class="reel" href="https://x.com/bdr_alsaad/status/1452066745703874565" target="_blank" rel="noopener"><img src="videos/x-sadeem.jpg" alt="" loading="lazy"><i class="play" aria-hidden="true"></i><span class="cap"><b><span class="ar">المربع مع سديم المطيري</span><span class="en">Al Murabba with Sadeem Almutairi</span></b><small><span class="ar">إكس</span><span class="en">X</span></small></span></a>
+    <a class="reel" href="https://x.com/bdr_alsaad/status/1464689959143677956" target="_blank" rel="noopener"><img src="videos/x-hayat-wonderland.jpg" alt="" loading="lazy"><i class="play" aria-hidden="true"></i><span class="cap"><b><span class="ar">وندرلاند مع حياة</span><span class="en">Wonderland with Hayat</span></b><small><span class="ar">إكس</span><span class="en">X</span></small></span></a>
+    <a class="reel" href="https://x.com/bdr_alsaad/status/1461011676749258757" target="_blank" rel="noopener"><img src="videos/x-takinda.jpg" alt="" loading="lazy"><i class="play" aria-hidden="true"></i><span class="cap"><b><span class="ar">تاكيندا مع حياة</span><span class="en">Takenda with Hayat</span></b><small><span class="ar">إكس</span><span class="en">X</span></small></span></a>
+    <a class="reel" href="https://x.com/RiyadhSeason/status/1585316782990299136" target="_blank" rel="noopener"><img src="videos/x-banana.jpg" alt="" loading="lazy"><i class="play" aria-hidden="true"></i><span class="cap"><b><span class="ar">تحدي السلة والموزة</span><span class="en">The basketball and banana challenge</span></b><small><span class="ar">إكس</span><span class="en">X</span></small></span></a>
+  </div>
+  <h3 class="grp"><span class="ar">من تيك توك: الفعاليات والسفر</span><span class="en">On TikTok: events and travel</span></h3>
+  <div class="reels tall">
+    <a class="reel" href="https://www.tiktok.com/@bdr_alsaad/video/7713726625560399111" target="_blank" rel="noopener"><img src="videos/tt-muteb.jpg" alt="" loading="lazy"><i class="play" aria-hidden="true"></i><span class="cap"><b><span class="ar">متعب العريفي جابني غصب</span><span class="en">Dragged along by Muteb Alarifi</span></b><small><span class="ar">تيك توك</span><span class="en">TikTok</span></small></span></a>
+    <a class="reel" href="https://www.tiktok.com/@bdr_alsaad/video/7712596670382345479" target="_blank" rel="noopener"><img src="videos/tt-outlet.jpg" alt="" loading="lazy"><i class="play" aria-hidden="true"></i><span class="cap"><b><span class="ar">اللي في أوتليت الرياض أوفر</span><span class="en">Over the top at Outlet Riyadh</span></b><small><span class="ar">تيك توك</span><span class="en">TikTok</span></small></span></a>
+    <a class="reel" href="https://www.tiktok.com/@bdr_alsaad/video/7612454488380542226" target="_blank" rel="noopener"><img src="videos/tt-ghabqa.jpg" alt="" loading="lazy"><i class="play" aria-hidden="true"></i><span class="cap"><b><span class="ar">غبقة الرياض في مقطع واحد</span><span class="en">Riyadh Ghabqa in one video</span></b><small><span class="ar">تيك توك</span><span class="en">TikTok</span></small></span></a>
+    <a class="reel" href="https://www.tiktok.com/@bdr_alsaad/video/7691848157948415239" target="_blank" rel="noopener"><img src="videos/tt-social.jpg" alt="" loading="lazy"><i class="play" aria-hidden="true"></i><span class="cap"><b><span class="ar">سوشيال يا سوشيال</span><span class="en">At Social, Riyadh</span></b><small><span class="ar">تيك توك</span><span class="en">TikTok</span></small></span></a>
+    <a class="reel" href="https://www.tiktok.com/@bdr_alsaad/video/7661051211591781640" target="_blank" rel="noopener"><img src="videos/tt-gouna-all.jpg" alt="" loading="lazy"><i class="play" aria-hidden="true"></i><span class="cap"><b><span class="ar">الجونة في فيديو واحد</span><span class="en">El Gouna in one video</span></b><small><span class="ar">تيك توك</span><span class="en">TikTok</span></small></span></a>
+  </div>
+  <div class="follow">
+    <a href="https://www.tiktok.com/@bdr_alsaad" target="_blank" rel="noopener">TikTok</a>
+    <a href="https://instagram.com/bdr_alsaad" target="_blank" rel="noopener">Instagram</a>
+    <a href="https://x.com/bdr_alsaad" target="_blank" rel="noopener">X</a>
   </div>
 </div></section>
 
 <section class="sec" id="media" style="padding-top:0"><div class="wrap">
   <h2 class="serif"><span class="ar">في الإعلام</span><span class="en">In the media</span></h2>
-  <p class="sub"><span class="ar">برامج تلفزيونية قدّمها، ولقاءات معه.</span><span class="en">Television programmes he presented, and interviews.</span></p>
-  <div class="tv">
-    <div><small><span class="ar">مقدّم · قناة SBC</span><span class="en">Presenter · SBC</span></small><b><span class="ar">برنامج ذا مول</span><span class="en">The Mall</span></b></div>
-    <div><small><span class="ar">مقدّم · قناة SBC</span><span class="en">Presenter · SBC</span></small><b><span class="ar">برنامج مواسم السعودية</span><span class="en">Saudi Seasons</span></b></div>
+  <p class="sub"><span class="ar">برامج تلفزيونية قدّمها، وحوارات أدارها، ولقاءات معه.</span><span class="en">Television programmes he presented, conversations he hosted, and interviews.</span></p>
+  <div class="reels wide tvc">
+    <a class="reel" href="https://www.youtube.com/watch?v=O3KY7EcJ1k0" target="_blank" rel="noopener"><img src="videos/yt-mall.jpg" alt="" loading="lazy"><i class="play" aria-hidden="true"></i><span class="cap"><b><span class="ar">برنامج ذا مول</span><span class="en">The Mall</span></b><small><span class="ar">مقدّم · قناة SBC</span><span class="en">Presenter · SBC</span></small></span></a>
+    <a class="reel" href="videos/mawasim-saudia.mp4" data-video="videos/mawasim-saudia.mp4" target="_blank" rel="noopener"><img src="videos/sbc-mawasim.jpg" alt="" loading="lazy"><i class="play" aria-hidden="true"></i><span class="cap"><b><span class="ar">برنامج مواسم السعودية</span><span class="en">Saudi Seasons</span></b><small><span class="ar">مقدّم · قناة SBC</span><span class="en">Presenter · SBC</span></small></span></a>
+    <a class="reel" href="https://www.youtube.com/watch?v=RwGtDfXCsLs" target="_blank" rel="noopener"><img src="videos/yt-laheeb-podcast.jpg" alt="" loading="lazy"><i class="play" aria-hidden="true"></i><span class="cap"><b><span class="ar">لهيب بودكاست · مع يارا النملة</span><span class="en">Laheeb Podcast · with Yara Alnamlah</span></b><small><span class="ar">محاور · يوتيوب</span><span class="en">Host · YouTube</span></small></span></a>
   </div>
   <div class="mlist">
-  <a class="media" href="https://www.youtube.com/watch?v=Q8ibnaAKgp4" target="_blank" rel="noopener">
-    <b><span class="ar">من صناعة الإعلانات إلى بناء كاندي بيلز</span><span class="en">From making ads to building Candy Pills</span></b>
-    <small><span class="ar">بودكاست سوالف تجارة · زد · مع مازن الضرّاب</span><span class="en">Sawalif Tijara podcast · Zid · with Mazen Aldarrab</span></small>
-  </a>
   <a class="media" href="https://www.youtube.com/watch?v=sLMxD92yXGg" target="_blank" rel="noopener">
     <b><span class="ar">سفير موسم الرياض يتحدث عن تجربته في الموسم</span><span class="en">Riyadh Season ambassador on his season experience</span></b>
     <small><span class="ar">برنامج سيدتي · روتانا</span><span class="en">Sayidaty · Rotana</span></small>
@@ -417,6 +534,39 @@ footer a:hover{color:var(--ink)}
     btn.disabled = false; btn.style.opacity = '';
   });
 }
+</script>
+<style>
+.lb{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.9);display:flex;align-items:center;justify-content:center;padding:56px 16px 20px}
+.lb[hidden]{display:none}
+.lb-box{position:relative;width:min(960px,100%);display:flex;flex-direction:column;align-items:center;gap:12px}
+.lb-media{width:100%;display:flex;justify-content:center}
+.lb-media iframe,.lb-media video{border:0;background:#000;display:block}
+.lb-media .yt{width:100%;aspect-ratio:16/9}
+.lb-media .tall{width:min(340px,100%);height:min(605px,78vh)}
+.lb-media .post{width:min(540px,100%);height:min(720px,78vh);background:#fff}
+.lb-media img{max-width:100%;max-height:80vh;display:block}
+.lb-x{position:fixed;top:10px;inset-inline-end:14px;background:none;border:0;color:#fff;font-size:36px;line-height:1;cursor:pointer;padding:6px 10px;min-width:44px;min-height:44px}
+.lb-open{color:#fff;font-size:13px;opacity:.8}
+.lb-open:hover{opacity:1}
+</style>
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Video"><button class="lb-x" type="button" aria-label="إغلاق">&times;</button><div class="lb-box"><div class="lb-media" id="lbm"></div><a class="lb-open" id="lbo" target="_blank" rel="noopener">افتح على المنصة · Open on the platform</a></div></div>
+<script>
+{const lb=document.getElementById('lb'),m=document.getElementById('lbm'),o=document.getElementById('lbo');
+const emb=h=>{let r;
+ if(r=h.match(/youtube\.com\/watch\?v=([\w-]+)/))return['yt','https://www.youtube.com/embed/'+r[1]+'?autoplay=1&rel=0'];
+ if(r=h.match(/tiktok\.com\/@[^/]+\/video\/(\d+)/))return['tall','https://www.tiktok.com/embed/v2/'+r[1]];
+ if(r=h.match(/instagram\.com\/(?:p|reel)\/([\w-]+)/))return['post','https://www.instagram.com/p/'+r[1]+'/embed/'];
+ if(r=h.match(/(?:x|twitter)\.com\/\w+\/status\/(\d+)/))return['post','https://platform.twitter.com/embed/Tweet.html?id='+r[1]+'&theme=dark&lang=ar&hideThread=true'];
+ return null};
+const close=()=>{lb.hidden=true;m.innerHTML='';document.body.style.overflow=''};
+document.addEventListener('click',e=>{
+ const a=e.target.closest('a.reel,a.feat,a.wsp');if(!a)return;
+ if(a.classList.contains('wsp')){e.preventDefault();m.innerHTML='';const i=new Image();i.src=a.dataset.img;i.alt='';m.appendChild(i);o.hidden=true}
+ else if(a.dataset.video){e.preventDefault();m.innerHTML='';const v=document.createElement('video');v.className='yt';v.src=a.dataset.video;v.controls=true;v.autoplay=true;v.playsInline=true;m.appendChild(v);o.hidden=true}
+ else{const x=emb(a.href);if(!x)return;e.preventDefault();m.innerHTML='';const f=document.createElement('iframe');f.className=x[0];f.src=x[1];f.allow='autoplay; encrypted-media; fullscreen; picture-in-picture';f.allowFullscreen=true;f.title='Video';m.appendChild(f);o.href=a.href;o.hidden=false}
+ lb.hidden=false;document.body.style.overflow='hidden'});
+lb.addEventListener('click',e=>{if(e.target===lb||e.target.closest('.lb-x'))close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!lb.hidden)close()});}
 </script>
 </body>
 </html>
