@@ -38,6 +38,8 @@ p.en{font-size:15px;line-height:1.6;margin-top:-4px}
 html[lang=ar] .serif{font-family:"IBM Plex Sans Arabic",sans-serif;font-weight:200}
 :focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+img,video{filter:grayscale(1)}
+#lb iframe,#lb video{filter:none}
 </style>
 </head>
 <body>
@@ -94,7 +96,7 @@ html[dir=rtl] .hero .copy{margin-inline-start:auto}
 .ok{display:none;padding:26px;border:1px solid var(--line);border-radius:14px;margin-top:8px}
 .ok h3{margin:0 0 6px;font-weight:400;font-size:20px}
 .ok p{margin:0;color:var(--soft)}
-.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.hp{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);opacity:0;pointer-events:none}
 </style>
 <section class="hero nophoto" id="top">
   <img src="bader.jpg" alt="بدر السعد" id="portrait">
@@ -213,9 +215,9 @@ html[lang=en] .tv b{font-family:"Cormorant Garamond",serif;font-weight:400}
 @media(max-width:620px){.tv{grid-template-columns:1fr}}
 </style>
 <style>
-.ws-wrap{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);gap:24px;align-items:start}
-.ws-hero{margin:0;overflow:hidden;background:#111}
-.ws-hero img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:42% 50%;display:block}
+.ws-wrap{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);gap:24px;align-items:stretch}
+.ws-hero{margin:0;overflow:hidden;background:#111;position:relative;min-height:100%}
+.ws-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:42% 30%;display:block}
 .ws-side{display:grid;gap:12px}
 .ws-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .ws-grid .wsp{display:block;overflow:hidden;background:#111;cursor:zoom-in}
@@ -225,8 +227,17 @@ html[lang=en] .tv b{font-family:"Cormorant Garamond",serif;font-weight:400}
 .ws-vids .reel{aspect-ratio:3/4}
 .ws-vids .reel.w{aspect-ratio:16/9}
 .ws-vids .reel .cap b{font-size:13px}.ws-vids .reel .cap b span.en{display:none}
-@media(max-width:760px){.ws-wrap{grid-template-columns:1fr}.ws-hero{max-width:320px}.ws-hero img{aspect-ratio:4/5}}
+@media(max-width:760px){.ws-wrap{grid-template-columns:1fr}.ws-hero{max-width:320px}.ws-hero{min-height:0;aspect-ratio:4/5}}
 </style>
+<section class="sec" id="podcast" style="padding-top:0"><div class="wrap">
+  <a class="feat" href="https://www.youtube.com/watch?v=Q8ibnaAKgp4" target="_blank" rel="noopener">
+    <span class="fimg"><img src="videos/yt-mazen.jpg" alt="بدر السعد في بودكاست سوالف تجارة" loading="lazy"><i class="play" aria-hidden="true"></i></span>
+    <span class="ftxt"><small><span class="ar">بودكاست سوالف تجارة · زد · يوتيوب</span><span class="en">Sawalif Tijara podcast · Zid · YouTube</span></small>
+    <b><span class="ar">من صناعة الإعلانات إلى بناء كاندي بيلز</span><span class="en">From making ads to building Candy Pills</span></b>
+    <span class="fdesc"><span class="ar">حلقة كاملة مع مازن الضرّاب عن رحلته في التسويق وصناعة المحتوى، وبناء علامة سعودية تنافس عالميًا.</span><span class="en">A full episode with Mazen Aldarrab on his path through marketing and content, and building a Saudi brand that competes globally.</span></span>
+    <span class="fcta"><span class="ar">شاهد الحلقة</span><span class="en">Watch the episode</span></span></span>
+  </a>
+</div></section>
 <section class="sec" id="workshops" style="padding-top:0"><div class="wrap">
   <h2 class="serif"><span class="ar">ورش العمل والدورات</span><span class="en">Workshops &amp; courses</span></h2>
   <p class="sub"><span class="ar">دورات وورش عمل حضورية في التسويق، يقدّمها للفرق والمؤسسات ورواد الأعمال.</span><span class="en">In-person marketing courses and workshops for teams, organisations and entrepreneurs.</span></p>
@@ -247,9 +258,9 @@ html[lang=en] .tv b{font-family:"Cormorant Garamond",serif;font-weight:400}
         <a class="wsp" href="videos/ws-4.jpg" data-img="videos/ws-4.jpg"><img src="videos/ws-4.jpg" alt="بدر السعد يقدّم ورشة عمل" loading="lazy"></a>
         <a class="wsp" href="videos/ws-1.jpg" data-img="videos/ws-1.jpg"><img src="videos/ws-1.jpg" alt="بدر السعد يقدّم ورشة عمل" loading="lazy"></a>
       </div>
-      <p class="follow" style="margin:6px 0 0"><a href="#inquire"><span class="ar">اطلب دورة أو ورشة عمل لفريقك</span><span class="en">Book a course or workshop for your team</span></a></p>
     </div>
   </div>
+      <p class="follow" style="margin:18px 0 0"><a href="#inquire"><span class="ar">اطلب دورة أو ورشة عمل لفريقك</span><span class="en">Book a course or workshop for your team</span></a></p>
 </div></section>
 
 <section class="sec" id="clients" style="padding-top:0"><div class="wrap">
@@ -320,13 +331,6 @@ html[lang=en] .tv b{font-family:"Cormorant Garamond",serif;font-weight:400}
 <section class="sec" id="content" style="padding-top:0"><div class="wrap">
   <h2 class="serif"><span class="ar">من محتواه</span><span class="en">From his content</span></h2>
   <p class="sub"><span class="ar">مختارات من أعماله ومحتواه. اضغط على أي مقطع لمشاهدته على المنصة.</span><span class="en">A selection of his work and content. Tap any clip to watch it on the platform.</span></p>
-  <a class="feat" href="https://www.youtube.com/watch?v=Q8ibnaAKgp4" target="_blank" rel="noopener">
-    <span class="fimg"><img src="videos/yt-mazen.jpg" alt="بدر السعد في بودكاست سوالف تجارة" loading="lazy"><i class="play" aria-hidden="true"></i></span>
-    <span class="ftxt"><small><span class="ar">بودكاست سوالف تجارة · زد · يوتيوب</span><span class="en">Sawalif Tijara podcast · Zid · YouTube</span></small>
-    <b><span class="ar">من صناعة الإعلانات إلى بناء كاندي بيلز</span><span class="en">From making ads to building Candy Pills</span></b>
-    <span class="fdesc"><span class="ar">حلقة كاملة مع مازن الضرّاب عن رحلته في التسويق وصناعة المحتوى، وبناء علامة سعودية تنافس عالميًا.</span><span class="en">A full episode with Mazen Aldarrab on his path through marketing and content, and building a Saudi brand that competes globally.</span></span>
-    <span class="fcta"><span class="ar">شاهد الحلقة</span><span class="en">Watch the episode</span></span></span>
-  </a>
   <a class="feat feat2" href="https://www.tiktok.com/@bdr_alsaad/video/7708769659566312712" target="_blank" rel="noopener">
     <span class="fimg"><img src="videos/tt-zid.jpg" alt="بدر السعد على مسرح زد" loading="lazy"><i class="play" aria-hidden="true"></i></span>
     <span class="ftxt"><small><span class="ar">على المسرح · فعالية زد · تيك توك</span><span class="en">On stage · Zid event · TikTok</span></small>
