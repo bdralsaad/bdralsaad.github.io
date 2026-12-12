@@ -108,6 +108,14 @@ html[dir=rtl] .hero .copy{margin-inline-start:auto}
 .cta span.en{display:inline;font-size:.9em;margin:0 .45em 0 0;opacity:.6}
 .hero p.cta-note{margin-top:14px;font-size:12.5px;color:rgba(255,255,255,.6);letter-spacing:.2px}
 .cta-note span.en{display:inline;margin:0 .5em 0 0}
+@media(max-width:700px){
+ .hero{display:block;min-height:0;padding:0 0 56px;background:#000}
+ .hero::before,.hero::after{display:none}
+ .hero img{position:relative;inset:auto;display:block;width:100%;height:64svh;min-height:400px;object-fit:cover;object-position:56% 12%;-webkit-mask-image:linear-gradient(180deg,#000 62%,transparent 100%);mask-image:linear-gradient(180deg,#000 62%,transparent 100%)}
+ .hero .wrap{margin-top:-64px}
+ .hero .copy{max-width:none}
+ .hero p{max-width:none}
+}
 .ok{display:none;padding:26px;border:1px solid var(--line);border-radius:14px;margin-top:8px}
 .ok h3{margin:0 0 6px;font-weight:400;font-size:20px}
 .ok p{margin:0;color:var(--soft)}
