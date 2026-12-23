@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>حجز الاستشارة | بدر السعد</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#111;--soft:#6b6b6b;--line:#e2e2e2}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:300 16px/1.75 "IBM Plex Sans Arabic",system-ui,sans-serif;min-height:100svh;display:flex;flex-direction:column}
+.top{background:#000;color:#fff}
+.top .wrap{padding-block:20px}
+.top a{color:#fff;text-decoration:none;font-weight:400}
+.wrap{max-width:760px;margin:0 auto;padding-inline:max(5vw,20px);width:100%}
+main{flex:1;display:flex;align-items:center}
+.box{padding:56px 0}
+.icon{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-size:26px;margin-bottom:18px;border:1px solid var(--line)}
+h1{font-weight:200;font-size:clamp(30px,5vw,40px);line-height:1.2;margin:0 0 10px}
+.en{direction:ltr;display:block;font-family:"Cormorant Garamond",serif;font-weight:500;opacity:.62;font-size:.8em;text-align:right}
+p{color:var(--soft);margin:0 0 10px}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 28px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;margin-top:18px;font-weight:400}
+.cal{width:100%;height:760px;border:1px solid #e2e2e2;border-radius:12px;margin:14px 0 8px}
+.ref{font-size:12px;color:#999;margin-top:22px;direction:ltr;text-align:right}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a href="/">بدر السعد</a></div></header>
+<main><div class="wrap"><div class="box" id="box">
+  <div class="icon">…</div>
+  <h1>لحظة، نتأكد من الدفع…</h1>
+</div></div></main>
+<script>
+(function(){
+  var q = new URLSearchParams(location.search);
+  var id = q.get('id') || '', status = q.get('status') || '', msg = q.get('message') || '';
+  var box = document.getElementById('box');
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  var bk = null; try{ bk = JSON.parse(sessionStorage.getItem('bk')||'null'); }catch(e){}
+  var CAL = 'https://calendly.com/bader111/paid-consultation-k7q3';
+  var calUrl = CAL + '?hide_gdpr_banner=1&embed_domain=www.bdralsaad.me&embed_type=Inline'
+    + (bk && bk.name ? '&name=' + encodeURIComponent(bk.name) : '')
+    + (bk && bk.email ? '&email=' + encodeURIComponent(bk.email) : '')
+    + '&a1=' + encodeURIComponent((bk && bk.phone) || '') + '&utm_content=' + encodeURIComponent(id);
+  if (status === 'paid' && id) {
+    box.innerHTML = '<div class="icon">✓</div><h1>تم الحجز، شكرًا لك'+(bk&&bk.name?' يا '+esc(bk.name.split(' ')[0]):'')+'.<span class="en">You are booked. Thank you.</span></h1>'
+      + '<p><b style="color:#111;font-weight:400">آخر خطوة:</b> اختر موعد جلستك من التقويم تحت. الجلسة أونلاين عبر زوم، ويوصلك الرابط على إيميلك.</p>'
+      + '<iframe class="cal" title="اختر موعد الجلسة" src="'+calUrl+'"></iframe>'
+      + '<p style="font-size:14px">التقويم ما ظهر؟ <a href="'+calUrl.replace('&embed_type=Inline','')+'" target="_blank" rel="noopener">افتحه من هنا</a></p>'
+      + '<div class="ref">Ref: '+esc(id)+'</div>';
+    var key = 'bk-sent-' + id;
+    var already = false; try{ already = sessionStorage.getItem(key) === '1'; }catch(e){}
+    if (!already) {
+      fetch('https://bader-assistant.polished-union-1fe1.workers.dev/booking', {
+        method: 'POST', headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({ id: id, details: bk || {} })
+      }).then(function(r){ if(r.ok){ try{ sessionStorage.setItem(key,'1'); sessionStorage.removeItem('bk'); }catch(e){} } }).catch(function(){});
+    }
+  } else {
+    box.innerHTML = '<div class="icon">!</div><h1>ما تمت عملية الدفع.<span class="en">The payment did not go through.</span></h1>'
+      + '<p>'+(msg ? esc(msg) : 'صار خطأ أثناء الدفع. تأكد من بيانات البطاقة وجرّب مرة ثانية.')+'</p>'
+      + '<a class="btn" href="/book.html">جرّب مرة ثانية</a>';
+  }
+})();
+</script>
+</body>
+</html>
