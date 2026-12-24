@@ -39,7 +39,7 @@ p{color:var(--soft);margin:0 0 10px}
   var box = document.getElementById('box');
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
   var bk = null; try{ bk = JSON.parse(sessionStorage.getItem('bk')||'null'); }catch(e){}
-  var CAL = 'https://calendly.com/bader111/paid-consultation-k7q3';
+  var CAL = 'https://calendly.com/bdr_alsaad/paid-consultation-k7q3';
   var calUrl = CAL + '?hide_gdpr_banner=1&embed_domain=www.bdralsaad.me&embed_type=Inline'
     + (bk && bk.name ? '&name=' + encodeURIComponent(bk.name) : '')
     + (bk && bk.email ? '&email=' + encodeURIComponent(bk.email) : '')
